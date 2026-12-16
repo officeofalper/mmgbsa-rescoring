@@ -1,0 +1,9 @@
+openmm>=8.6
+pdbfixer
+parmed
+openff-toolkit>=0.19
+openmmforcefields @ git+https://github.com/openmm/openmmforcefields.git
+rdkit
+numpy
+scipy
+matplotlib
