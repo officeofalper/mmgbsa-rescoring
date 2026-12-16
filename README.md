@@ -10,7 +10,10 @@ ended on an uncomfortable result. Docking SirReal2 into seven SIRT2 structures, 
 **best score in the whole study belonged to a wrong answer**: 5MAT placed the ligand
 9.67 Å from the crystal pose and scored −12.45 kcal/mol, while the correct receptor
 4RMH scored −12.19 and was right to 0.35 Å. In a real virtual screen the score is all
-you have, so a score that cannot tell those apart is not a small problem.
+you have, so a score that cannot tell those apart is not a small problem. SirReal2 binds
+by rearranging SIRT2's active site and opening a pocket that does not exist in the resting
+enzyme (Rumpf et al., 2015), which is why the choice of receptor conformation decides so
+much on this target.
 
 Two things could be wrong. Either Vina's empirical scoring function is too crude — in
 which case a more physical energy function should fix it — or the problem is deeper
@@ -40,7 +43,9 @@ of seven receptors, the top-scored pose from each of five seeds, 35 complexes in
 Freezing the distant protein is what makes this affordable on two CPU cores, and it is
 also the honest thing to do: this is a rescoring of the pose docking found, not a second
 search for a better one. It changes nothing — the unfrozen full minimisation of 4RMH
-seed 1 gives ΔG = −47.74 kcal/mol against −48.05 frozen.
+seed 1 gives ΔG = −47.74 kcal/mol against −48.05 frozen. That control was run once by hand,
+before `FREE_SHELL` was added to `mmgbsa.py`, and is not reproducible from the stored
+results; set `FREE_SHELL` high enough to free the whole protein to repeat it.
 
 Single-trajectory MM-GBSA leaves the strain of the frozen protein in both E(complex) and
 E(receptor), where it cancels. That is why the absolute energies below are large and
@@ -62,22 +67,35 @@ positive while ΔG is not.
 
 **The inversion flips, and the flip does not survive its own error bar.** 4RMH's median
 ΔG is 2.66 kcal/mol better than 5MAT's, where Vina had it 0.26 kcal/mol worse. So the
-ordering is now right. But five poses of the *same* receptor, differing by less than
-0.4 Å from one another, scatter by 3 kcal/mol — more than the gap. 5MAT's best pose
-(−45.05) beats 4RMH's worst (−40.23), the two distributions overlap, and a rank-sum test
-on the two sets of five gives p = 0.075. The criterion written down in advance was that
-4RMH must beat 5MAT *by more than the seed spread*. It does not.
+ordering is now right. But 4RMH's five rescored poses differ from one another by only
+0.06 Å (0.32–0.37 Å RMSD) and still scatter by **3 kcal/mol** — more than the gap the
+method is being asked to resolve. 5MAT's best pose (−45.05) beats 4RMH's worst (−40.23),
+the two distributions overlap, and a one-sided Mann–Whitney test on the two sets of five
+gives p = 0.075 (two-sided, 0.15). The criterion written down in advance was that 4RMH
+must beat 5MAT *by more than the seed spread*. It does not.
 
-**It still ranks a wrong receptor above a right one.** 9FDR puts the ligand 3.48 Å out
-and scores −39.22, ahead of 4RMG at −36.68, which is correct to 0.90 Å. Panel A shows
-both swaps: the one that helps and the one that does not.
+The 3 kcal/mol figure is 4RMH's alone, and that is deliberate: it is the only receptor
+whose five poses are near-identical, so its scatter is the cleanest estimate of what this
+method does to the *same* answer. Elsewhere the five poses are not interchangeable —
+5MAT's span 1.0 Å, 3ZGV's 3.8 Å and 4RMG's 7.7 Å — so for those receptors the spread in
+the table mixes method noise with real differences between poses.
+
+**It still ranks a wrong receptor above a right one — with a caveat that weakens it.**
+9FDR puts the ligand 3.48 Å out in every run and scores −39.22, ahead of 4RMG at −36.68.
+But 4RMG is only mostly right: its five rescored poses are 0.74, 0.88, 0.90, 2.27 and
+8.41 Å, so three of the five clear the 2 Å threshold, exactly the 60% Section 3.1 of
+[sirt-docking](https://github.com/officeofalper/sirt-docking) reports. Its *best* ΔG
+(−37.28) belongs to its *worst* pose (8.41 Å), and the median that appears in the table
+comes from the 2.27 Å pose, which is itself a failure. So this comparison is between a
+consistently-wrong receptor and an inconsistent one, not between wrong and right. Panel A
+shows both swaps; this is the weaker of the two.
 
 **The correlation with correctness improves but stays weak.** Spearman ρ between ΔG and
 pose RMSD is +0.68 (p = 0.09) against Vina's +0.46 (p = 0.29), over seven structures.
 Better, and not significant.
 
 **MM-GBSA is about ten times noisier than the docking score.** Vina's five-seed standard
-deviations in sirt-docking ran 0.02 to 0.47 kcal/mol. These run 1.86 to 3.38. Minimising
+deviations across these seven receptors ran 0.01 to 0.47 kcal/mol. These run 1.86 to 3.38. Minimising
 each pose separately turns sub-ångström differences into kilocalories.
 
 ### The predictions
@@ -85,7 +103,7 @@ each pose separately turns sub-ångström differences into kilocalories.
 | | prediction | outcome |
 |---|---|---|
 | 1 | the 5MAT inversion survives | **not falsified**, by the criterion set in advance — the medians flip, the distributions do not separate |
-| 2 | ΔG will not separate right from wrong, \|ρ\| ≤ 0.5 | **wrong**: ρ = +0.68, though p = 0.09 and 9FDR still outranks 4RMG |
+| 2 | ΔG will not separate right from wrong, \|ρ\| ≤ 0.5 | **not supported**: ρ = +0.68, but p = 0.09 at n = 7, and 9FDR still outranks 4RMG. Calling it wrong would be treating an n = 7 ρ as more than a direction |
 | 3 | seed spread > 1 kcal/mol for at least half the receptors | **right**, for all seven |
 | 4 | the two apo receptors give the least negative ΔG | **right**: 1J8F and 3ZGO are last |
 
