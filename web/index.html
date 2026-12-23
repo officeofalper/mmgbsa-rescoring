@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daha iyi bir enerji fonksiyonu hatayı düzeltir mi?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Same lab-bench look as the other five projects in this series. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#120c16);--ink:light-dark(#1d1422,#f2eaf4);--muted:light-dark(#66586d,#b6a8bd);
+--panel:light-dark(#f8f3f9,#1b131f);--line:light-dark(#e6d9e9,#38293e);
+--holo:light-dark(#0b63a8,#6fc0ff);--apo:light-dark(#c98500,#ffc23d);--other:light-dark(#00795f,#4fd1a5);
+--warn:light-dark(#b8557f,#f08cbc);--accent:light-dark(#6a2c91,#c99be8);
+--card:light-dark(#ffffff,#1f1726)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.band+.band{border-top:1px solid var(--line)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Lexend,Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(28px,4.2vw,46px);text-wrap:balance}
+h2{font-size:clamp(21px,2.4vw,26px);margin-bottom:6px}
+h3{font-size:16px;margin-bottom:6px}
+p{max-width:72ch}
+.lede{color:var(--muted);margin:10px 0 0}
+.note{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;display:inline-block}
+.top .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px}
+.lab{display:grid;grid-template-columns:340px minmax(0,1fr);gap:20px;margin-top:16px}
+@media(max-width:860px){.lab{grid-template-columns:1fr}}
+.ctrl{background:var(--panel);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;align-self:start}
+.stage{background:var(--panel);border-radius:16px;padding:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font:600 clamp(19px,2.2vw,26px) Lexend,sans-serif;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+.ok{color:var(--other)}.bad{color:var(--warn)}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:focus-visible{outline:3px solid var(--holo);outline-offset:2px}
+.rowbtn{display:flex;flex-wrap:wrap;gap:8px}
+button.seg{font:500 14px Inter,sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);
+ border-radius:999px;padding:8px 16px;cursor:pointer;min-height:40px}
+button.seg[aria-pressed=true]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.grp{font:600 13px Inter,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin-top:8px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+td.n{font-variant-numeric:tabular-nums;text-align:right}
+tr.hl td{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.plot{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.plot h3{margin-bottom:2px}
+.plot .sub{font-size:13px;color:var(--muted);margin:0 0 6px}
+svg{width:100%;height:auto;display:block}
+.pt{cursor:pointer;transition:r .12s}
+.pt:hover{stroke:var(--ink);stroke-width:2}
+.axtx{font:10px Inter,sans-serif;fill:var(--muted)}
+.ptlb{font:9.5px Inter,sans-serif;fill:var(--muted)}
+.read{background:var(--panel);border-radius:14px;padding:14px 16px;margin-top:12px}
+.read p{margin:0}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch}
+@media(max-width:720px){.vs{grid-template-columns:1fr}}
+.vs .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.vs .mid{display:flex;align-items:center;justify-content:center;font:600 22px Lexend,sans-serif;color:var(--muted)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;margin-top:10px}
+.kv b{font-variant-numeric:tabular-nums}
+.rule{border-left:4px solid var(--accent);background:var(--panel);border-radius:0 12px 12px 0;padding:14px 18px;margin-top:12px}
+.rule.old{border-left-color:var(--muted);opacity:.75}
+.flag{margin-top:10px;font-size:14px;border-left:3px solid var(--warn);padding:8px 12px;background:var(--card);border-radius:0 10px 10px 0;color:var(--muted)}
+figure{margin:14px 0 0}
+figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+footer{font-size:13px;color:var(--muted)}
+footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+
+<section class="band top">
+ <div class="wrap">
+  <div>
+   <h1>Daha iyi bir enerji fonksiyonu hatayı düzeltir mi?</h1>
+   <p class="lede">Bir docking skoru yanlış cevabı birinci sıraya koymuştu. Bir üst basamağı denedim.</p>
+  </div>
+  <span class="note">Standart yazılım, halka açık yapılar &middot; yöntem alıştırması, yeni bulgu değil</span>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Sınanan soru</h2>
+  <p>Önceki çalışmamda (<a href="https://github.com/officeofalper/sirt-docking">sirt-docking</a>) SirReal2'yi yedi farklı SIRT2 yapısına dockladım. <b>Bütün çalışmanın en iyi skoru yanlış cevaba aitti:</b> 5MAT ligandı kristal pozundan 9,67 Å uzağa koydu ve −12,45 kcal/mol aldı; doğru alıcı 4RMH ise −12,19 alıp 0,35 Å'da kaldı. Gerçek bir sanal taramada elinizdeki tek şey skordur, dolayısıyla bu ikisini ayıramayan bir skor küçük bir sorun değil.</p>
+  <p>İki ihtimal var. Ya Vina'nın ampirik skorlama fonksiyonu fazla kaba — o zaman daha fiziksel bir fonksiyon bunu düzeltmeli — ya da sorun skorlamadan derin ve rijit bir alıcı üzerinde hesaplanan hiçbir enerji fonksiyonu işe yaramaz.</p>
+  <div class="rule"><p><b>MM-GBSA</b> bu testin doğal adayı: moleküler mekanik etkileşim enerjisi artı genelleştirilmiş-Born sürekli ortam çözücüsü, minimize edilmiş bir yapı üzerinde. Docking skoru ile serbest enerji pertürbasyonu arasındaki basamak — ve FEP'e vakit harcamadan önce çalışan bir grubun uzanacağı şey.</p></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>1. Ne yapıldı</h2>
+  <p>Hiçbir şey yeniden docklanmadı. Pozlar tam olarak sirt-docking'in ürettiği pozlar: yedi alıcının her biri için beş tohumun her birinden en iyi skorlu poz, toplam <b>35 kompleks</b>.</p>
+  <table>
+   <tr><th>Protein</th><td>Amber ff14SB, PDBFixer ile pH 7,4'te protonlandı, ilmek yeniden kurulmadı</td></tr>
+   <tr><th>Ligand</th><td>OpenFF 2.2.0, kısmi yükler NAGL'den (AM1-BCC kalitesi, QM gerekmiyor)</td></tr>
+   <tr><th>Çözücü</th><td>OBC2 örtük, kesme yarıçapı yok</td></tr>
+   <tr><th>Minimizasyon</th><td>kısıtlı, 1500 adım; ligandın 8 Å ötesindeki protein donduruldu</td></tr>
+   <tr><th>Enerjiler</th><td>tek yörüngeli: kompleks, alıcı ve ligand <b>aynı</b> koordinatlardan</td></tr>
+   <tr><th>Entropi</th><td>yok (son bölüme bakın)</td></tr>
+  </table>
+  <div class="read"><p><b>Uzak proteini dondurmak</b> bu işi iki CPU çekirdeğinde yapılabilir kılan şey — ve dürüst olanı da bu: burada yapılan, docking'in bulduğu pozun yeniden skorlanması, daha iyi bir poz için ikinci bir arama değil. Sonucu değiştirmiyor: 4RMH tohum 1'in dondurulmamış tam minimizasyonu ΔG = −47,74 kcal/mol veriyor, dondurulmuş hali −48,05.</p></div>
+  <div class="flag">Tek yörüngeli MM-GBSA, dondurulmuş proteinin gerilimini hem E(kompleks) hem E(alıcı) içinde bırakır ve orada birbirini götürür. Mutlak enerjilerin büyük ve pozitif, ΔG'nin değil olmasının sebebi bu.</div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>2. Sıralama düzeliyor</h2>
+  <p>Medyan ΔG'ye göre 4RMH artık 5MAT'ın <b>2,66 kcal/mol</b> önünde — Vina'da 0,26 kcal/mol gerisindeydi. Yani sıralama doğru.</p>
+  <div class="two">
+   <div class="plot"><h3>Sıra değişimi</h3><p class="sub">1 = en iyi enerji &middot; kalın çizgiler 4RMH ve 5MAT</p><div id="pSlope"></div></div>
+   <div class="plot"><h3>ΔG ↔ poz doğruluğu</h3><p class="sub" id="subScat"></p><div id="pScat"></div></div>
+  </div>
+  <div class="read"><p id="hov">Noktaların üstüne gelince ayrıntı burada görünür. Sağdaki grafikte yatay eksen docking'in bulduğu en iyi pozun kristal pozdan sapması, dikey eksen medyan ΔG. Kesikli çizgi 2 Å başarı eşiği.</p></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>3. Ama düzelme kendi gürültüsünün içinde kalıyor</h2>
+  <p>4RMH'nin beş yeniden skorlanmış pozu birbirinden yalnızca <b>0,06 Å</b> farklı (0,32–0,37 Å RMSD) — pratikte aynı cevap. Buna rağmen ΔG'leri <b>7,8 kcal/mol</b> aralığa yayılıyor (standart sapma 3,03). Yöntemin ayırması beklenen fark 2,66 kcal/mol.</p>
+  <p>Tohumu değiştirin: aynı veriden çıkan sıralama değişiyor.</p>
+  <div class="lab">
+   <div class="ctrl">
+    <div class="grp">Hangi koşu</div>
+    <div class="rowbtn" id="seedbtn"></div>
+    <p class="lede" style="font-size:14px;margin-top:4px">Her alıcı için beş bağımsız docking tohumu var. Her tohumun en iyi pozu ayrı ayrı yeniden skorlandı.</p>
+   </div>
+   <div class="stage">
+    <div class="stats">
+     <div class="stat"><b id="s4">—</b><span>4RMH ΔG</span></div>
+     <div class="stat"><b id="s5">—</b><span>5MAT ΔG</span></div>
+     <div class="stat"><b id="sv">—</b><span>4RMH önde mi</span></div>
+     <div class="stat"><b id="sr">—</b><span>4RMH sırası</span></div>
+    </div>
+    <div class="plot" style="margin-top:12px"><div id="pStrip"></div></div>
+   </div>
+  </div>
+  <div class="read"><p><b>Beş tohumun ikisinde 5MAT önde.</b> 5MAT'ın en iyi pozu (−45,05) 4RMH'nin en kötüsünü (−40,23) geçiyor, iki dağılım örtüşüyor ve beşerlik iki küme üzerinde tek yönlü Mann–Whitney testi p = 0,075 veriyor (çift yönlü 0,15). Önceden yazılan ölçüt şuydu: <b>4RMH, 5MAT'ı tohum saçılımından büyük bir farkla geçmeli.</b> Geçmiyor.</p></div>
+  <div class="flag">7,8 kcal/mol rakamı yalnızca 4RMH'ye ait ve bu bilinçli: beş pozu birbirinin neredeyse aynısı olan tek alıcı o, dolayısıyla saçılımı bu yöntemin <i>aynı</i> cevaba ne yaptığının en temiz ölçüsü. Diğerlerinde beş poz birbirinin yerine geçmiyor — 5MAT'ınki 1,0 Å, 3ZGV'ninki 3,8 Å, 4RMG'ninki 7,7 Å yayılıyor — orada saçılım yöntem gürültüsüyle gerçek poz farkını karıştırır.</div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>4. Hâlâ yanlış bir alıcıyı doğru olanın üstüne koyuyor — ama bu karşılaştırmanın kendi kusuru var</h2>
+  <div class="vs">
+   <div class="card">
+    <h3>9FDR</h3>
+    <p class="lede" style="font-size:14px">apo, cebi açık</p>
+    <div class="kv">
+     <span>Poz RMSD</span><b>3,48 Å — her koşuda</b>
+     <span>Medyan ΔG</span><b class="bad">−39,22</b>
+     <span>Poz yayılımı</span><b>0,02 Å</b>
+    </div>
+    <p style="font-size:14px;margin-top:10px">Tutarlı biçimde yanlış.</p>
+   </div>
+   <div class="mid">&gt;</div>
+   <div class="card">
+    <h3>4RMG</h3>
+    <p class="lede" style="font-size:14px">holo, SirReal analoğu ile çözülmüş</p>
+    <div class="kv">
+     <span>Poz RMSD</span><b>0,74 &middot; 0,88 &middot; 0,90 &middot; 2,27 &middot; 8,41 Å</b>
+     <span>Medyan ΔG</span><b>−36,68</b>
+     <span>En iyi ΔG</span><b>−37,28 (8,41 Å'lık pozdan)</b>
+    </div>
+    <p style="font-size:14px;margin-top:10px">Tutarsız: beşte üçü 2 Å eşiğini geçiyor.</p>
+   </div>
+  </div>
+  <div class="read"><p>Yani bu karşılaştırma <b>yanlışla doğru arasında değil</b>, tutarlı biçimde yanlış olanla tutarsız olan arasında. 4RMG'nin tabloya giren medyanı 2,27 Å'lık pozdan geliyor ve o pozun kendisi bir başarısızlık; en iyi ΔG'si ise en kötü pozuna ait. İki yer değiştirmenin zayıf olanı bu.</p></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>5. Doğrulukla ilişki iyileşiyor ama zayıf kalıyor</h2>
+  <p>ΔG ile poz RMSD arasındaki Spearman ρ = <b>+0,68</b> (p = 0,09); Vina'nınki +0,46 (p = 0,29) idi. Yedi yapı üzerinde. Daha iyi, ve anlamlı değil.</p>
+  <p><b>MM-GBSA docking skorundan yaklaşık on kat gürültülü.</b> Vina'nın bu yedi alıcıdaki beş tohumluk standart sapmaları 0,01–0,47 kcal/mol arasındaydı. Buradakiler 1,86–3,38. Her pozu ayrı ayrı minimize etmek ångström altı farkları kilokaloriye çeviriyor.</p>
+  <figure>
+   <img src="fig1_rescoring.png" alt="Üç panel: sıra değişimi, alıcı başına beş poz, ΔG ile poz RMSD ilişkisi">
+   <figcaption>Depodaki Şekil 1. A: Vina'dan MM-GBSA'ya sıra değişimi. B: alıcı başına beş poz; gölgeli bant 4RMH ile 5MAT'ın örtüştüğü aralık. C: ΔG ile poz RMSD.</figcaption>
+  </figure>
+  <h3 style="margin-top:22px">Tüm sayılar</h3>
+  <table id="tbl"></table>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Önceden yazılan tahminler</h2>
+  <p>Tahminler ilk sonuç görülmeden önce <a href="https://github.com/officeofalper/mmgbsa-rescoring/blob/main/PREREGISTRATION.md">PREREGISTRATION.md</a>'ye yazıldı.</p>
+  <table>
+   <tr><th style="width:3em"></th><th>tahmin</th><th>sonuç</th></tr>
+   <tr><td class="n">1</td><td>5MAT tersliği ayakta kalır</td><td><b>yanlışlanmadı</b>, önceden konan ölçüte göre — medyanlar yer değiştiriyor, dağılımlar ayrışmıyor</td></tr>
+   <tr><td class="n">2</td><td>ΔG doğruyu yanlıştan ayıramaz, |ρ| ≤ 0,5</td><td><b>desteklenmedi</b>: ρ = +0,68, ama n = 7'de p = 0,09 ve 9FDR hâlâ 4RMG'nin üstünde. Buna &quot;yanlış&quot; demek, n = 7'lik bir ρ'yu yönden fazlası saymak olur</td></tr>
+   <tr><td class="n">3</td><td>alıcıların en az yarısında tohum saçılımı &gt; 1 kcal/mol</td><td><b>doğru</b>, yedisinde de</td></tr>
+   <tr><td class="n">4</td><td>iki apo alıcı en az negatif ΔG'yi verir</td><td><b>doğru</b>: 1J8F ve 3ZGO sonuncu</td></tr>
+  </table>
+  <div class="flag">Bu tahminleri ben değil, çalışmayı birlikte kurduğum asistan yazdı; dosyada da öyle duruyor. Kendi tahminlerimi bir sonraki projede, sonuçlara bakmadan önce yazacağım.</div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Bu ne anlama geliyor</h2>
+  <div class="rule old"><p><b>Sorulan:</b> Zayıf halka skorlama fonksiyonu muydu?</p></div>
+  <div class="rule"><p><b>Cevap:</b> <i>Kısmen, ve işe yarar biçimde değil.</i> Daha fiziksel fonksiyon doğru alıcıyı gerçekten öne alıyor, ama kendi gürültüsünden küçük bir farkla — yani kimse buna dayanarak karar veremezdi. Bu karşılaştırmadan karar çıkarmak pahalı basamağı gerektirir: serbest enerji pertürbasyonu ya da dengi, ortadaki değil.</p></div>
+  <p style="margin-top:14px">Bunu olumsuz yönüyle bilmek işe yarar, çünkü MM-GBSA ile yeniden skorlama docking sonrası ucuz bir filtre olarak <b>rutin biçimde</b> kullanılıyor. Bu hedefte, bu yapılarda, kimseyi 5MAT'tan kurtarmazdı.</p>
+
+  <h3 style="margin-top:22px">Bu çalışma neyi göstermiyor</h3>
+  <p><b>Entropi terimi yok</b> — MM-GBSA için standart, ama buradaki ΔG bir bağlanma serbest enerjisi değil ve ölçülmüş bir değerle karşılaştırılamaz; yalnızca sıralama bilgi taşıyor. <b>Poz başına tek minimize yapı, topluluk değil</b> — düzgün MM-GBSA bir MD yörüngesi üzerinden ortalama alır; 3. bölümdeki saçılım kısmen bu kısayolun bedeli. <b>Alıcılar hâlâ rijit</b> — bu çalışma yalnızca enerji fonksiyonunu değiştiriyor, sirt-docking'in başarısızlıklarının protein konformasyonuyla ilgili olduğu bulgusuna dokunmuyor. <b>Yedi yapı, tek ligand, tek hedef.</b> <b>Örtük çözücüde açık su yok</b> — kardeş hedef HSP90'da bu muazzam fark yaratmıştı (<a href="https://github.com/officeofalper/hsp90-docking">hsp90-docking</a>, 4.6); OBC2'nin o köprü sularının yaptığını yakalayıp yakalamadığı burada sınanmadı. <b>ΔG büyüklükleri kuvvet alanları arasında karşılaştırılamaz</b> — −43 kcal/mol bu protokolün ürettiği bir sayı, bir afinite değil.</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap"><footer>
+  Alper Öztürk &middot; Aralık 2026 &middot;
+  <a href="https://github.com/officeofalper/mmgbsa-rescoring">kod ve veri</a> &middot;
+  <a href="https://github.com/officeofalper/sirt-docking">pozların geldiği çalışma</a><br>
+  OpenMM, OpenFF 2.2.0, Amber ff14SB, halka açık PDB yapıları. Yeni bir bilimsel bulgu değil; yöntem alıştırması.
+ </footer></div>
+</section>
+
+<script src="data.js"></script>
+<script>
+const W=400,H=250,L=46,R=12,T=14,B=32;
+const tr=(x,d=2)=>Number(x).toFixed(d).replace(".",",").replace("-","\u2212");
+const sc=(v,d0,d1,p0,p1)=>p0+(v-d0)/(d1-d0)*(p1-p0);
+const col=r=>r.right?"var(--holo)":"var(--warn)";
+
+// ---- 2a: rank slopegraph, Vina -> MM-GBSA (medians) -------------------
+function ranks(vals){                      // 1 = most negative
+ const idx=vals.map((v,i)=>[v,i]).sort((a,b)=>a[0]-b[0]);
+ const out=new Array(vals.length);
+ idx.forEach(([,i],k)=>out[i]=k+1);
+ return out;
+}
+function slope(){
+ const rv=ranks(ROWS.map(r=>r.vina)), rm=ranks(ROWS.map(r=>r.med));
+ const x0=112,x1=288,y=k=>sc(k,1,7,T+10,H-B);
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Vina ve MM-GBSA sıralamaları">`;
+ s+=`<text class="axtx" x="${x0}" y="${H-10}" text-anchor="middle">Vina skoru</text>`;
+ s+=`<text class="axtx" x="${x1}" y="${H-10}" text-anchor="middle">MM-GBSA ΔG</text>`;
+ ROWS.forEach((r,i)=>{
+  const big=r.pdb==="4RMH"||r.pdb==="5MAT";
+  s+=`<line x1="${x0}" y1="${y(rv[i])}" x2="${x1}" y2="${y(rm[i])}" stroke="${big?col(r):"var(--line)"}" stroke-width="${big?2.6:1}"/>`;
+  s+=`<circle cx="${x0}" cy="${y(rv[i])}" r="4.5" fill="${col(r)}"/>`;
+  s+=`<circle cx="${x1}" cy="${y(rm[i])}" r="4.5" fill="${col(r)}"/>`;
+  s+=`<text class="ptlb" x="${x0-9}" y="${y(rv[i])+3}" text-anchor="end" fill="${col(r)}">${r.pdb}</text>`;
+  s+=`<text class="ptlb" x="${x1+9}" y="${y(rm[i])+3}" fill="${col(r)}">${r.pdb}</text>`;
+ });
+ s+="</svg>";
+ document.getElementById("pSlope").innerHTML=s;
+}
+
+// ---- 2b: scatter, median dG vs pose RMSD ------------------------------
+function scatter(){
+ const xs=ROWS.map(r=>r.rmsd), ys=ROWS.map(r=>r.med);
+ const x0=0,x1=12,y0=Math.min(...ys)-2,y1=Math.max(...ys)+2;
+ const X=v=>sc(v,x0,x1,L,W-R), Y=v=>sc(v,y1,y0,T,H-B);
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="ΔG ile poz RMSD">`;
+ for(let t=0;t<=12;t+=3) s+=`<text class="axtx" x="${X(t)}" y="${H-B+14}" text-anchor="middle">${t}</text>`;
+ for(let v=-45;v<=-30;v+=5) s+=`<text class="axtx" x="${L-6}" y="${Y(v)+3}" text-anchor="end">${tr(v,0)}</text>`;
+ s+=`<line x1="${X(2)}" y1="${T}" x2="${X(2)}" y2="${H-B}" stroke="var(--ink)" stroke-width="0.9" stroke-dasharray="4 3"/>`;
+ s+=`<text class="axtx" x="${X(2)+4}" y="${T+10}">2 Å eşiği</text>`;
+ s+=`<text class="axtx" x="${(L+W-R)/2}" y="${H-6}" text-anchor="middle">poz RMSD (Å)</text>`;
+ ROWS.forEach(r=>{
+  s+=`<circle class="pt" cx="${X(r.rmsd)}" cy="${Y(r.med)}" r="6" fill="${col(r)}" data-p="${r.pdb}"/>`;
+  s+=`<text class="ptlb" x="${X(r.rmsd)+9}" y="${Y(r.med)+3}" fill="${col(r)}">${r.pdb}</text>`;
+ });
+ s+="</svg>";
+ document.getElementById("pScat").innerHTML=s;
+ document.getElementById("subScat").textContent=`ρ = +${tr(ST.rhoG)} (p = ${tr(ST.pG,2)}) · Vina +${tr(ST.rhoV)}`;
+ document.querySelectorAll("#pScat .pt").forEach(c=>{
+  const r=ROWS.find(z=>z.pdb===c.dataset.p);
+  const show=()=>document.getElementById("hov").innerHTML=
+   `<b>${r.pdb}</b> — ${r.note}. Poz ${tr(r.rmsd)} Å, Vina ${tr(r.vina)}, medyan ΔG ${tr(r.med)} kcal/mol (beş poz ${tr(r.lo)} … ${tr(r.hi)}, ss ${tr(r.sd)}).`;
+  c.addEventListener("mouseenter",show); c.addEventListener("click",show);
+ });
+}
+
+// ---- 3: strip plot, five poses per receptor ---------------------------
+let seed=0;   // 0 = median
+function strip(){
+ const all=ROWS.flatMap(r=>r.dg), y0=Math.min(...all)-1.5, y1=Math.max(...all)+1.5;
+ const WS=560,HS=250,LS=46;
+ const X=i=>sc(i,0,ROWS.length-1,LS+24,WS-24), Y=v=>sc(v,y1,y0,T,HS-B);
+ const a=ROWS.find(r=>r.pdb==="4RMH"), b=ROWS.find(r=>r.pdb==="5MAT");
+ let s=`<svg viewBox="0 0 ${WS} ${HS}" role="img" aria-label="Alıcı başına beş poz">`;
+ s+=`<rect x="${LS}" y="${Y(a.hi)}" width="${WS-24-LS}" height="${Math.abs(Y(b.lo)-Y(a.hi))}" fill="var(--muted)" opacity="0.14"/>`;
+ for(let v=-50;v<=-25;v+=5) s+=`<text class="axtx" x="${LS-6}" y="${Y(v)+3}" text-anchor="end">${tr(v,0)}</text>`;
+ s+=`<text class="axtx" x="14" y="${HS/2}" transform="rotate(-90 14 ${HS/2})" text-anchor="middle">ΔG (kcal/mol)</text>`;
+ ROWS.forEach((r,i)=>{
+  r.dg.forEach((v,k)=>{
+   const on=seed===0||seed===k+1;
+   s+=`<circle cx="${X(i)}" cy="${Y(v)}" r="${on?5:3}" fill="${col(r)}" opacity="${on?0.9:0.2}"/>`;
+  });
+  if(seed===0) s+=`<line x1="${X(i)-13}" y1="${Y(r.med)}" x2="${X(i)+13}" y2="${Y(r.med)}" stroke="${col(r)}" stroke-width="2.4"/>`;
+  s+=`<text class="ptlb" x="${X(i)}" y="${HS-12}" text-anchor="middle" fill="${col(r)}">${r.pdb}</text>`;
+ });
+ s+="</svg>";
+ document.getElementById("pStrip").innerHTML=s;
+
+ const g4=seed===0?a.med:a.dg[seed-1], g5=seed===0?b.med:b.dg[seed-1];
+ const vals=ROWS.map(r=>seed===0?r.med:r.dg[seed-1]);
+ const rk=ranks(vals)[ROWS.indexOf(a)];
+ document.getElementById("s4").textContent=tr(g4);
+ document.getElementById("s5").textContent=tr(g5);
+ const lead=g4<g5;
+ const sv=document.getElementById("sv");
+ sv.textContent=lead?"evet":"hayır";
+ sv.className=lead?"ok":"bad";
+ document.getElementById("sr").textContent=rk+" / 7";
+}
+function seedBtns(){
+ const host=document.getElementById("seedbtn");
+ const mk=(lab,v)=>{const b=document.createElement("button");b.className="seg";b.textContent=lab;
+  b.setAttribute("aria-pressed",seed===v);b.onclick=()=>{seed=v;
+   [...host.children].forEach(c=>c.setAttribute("aria-pressed",false));
+   b.setAttribute("aria-pressed",true);strip();};
+  host.appendChild(b);};
+ mk("medyan",0); SEEDS.forEach(s=>mk("tohum "+s,s));
+}
+
+// ---- table ------------------------------------------------------------
+function table(){
+ let s="<tr><th>alıcı</th><th>durum</th><th>poz RMSD</th><th>Vina</th><th>medyan ΔG</th><th>beş poz</th><th>ss</th></tr>";
+ ROWS.forEach(r=>{
+  const hl=(r.pdb==="4RMH"||r.pdb==="5MAT")?' class="hl"':"";
+  s+=`<tr${hl}><td><b>${r.pdb}</b></td><td>${r.kind}</td><td class="n">${tr(r.rmsd)} Å</td>`+
+     `<td class="n">${tr(r.vina)}</td><td class="n"><b>${tr(r.med)}</b></td>`+
+     `<td class="n">${tr(r.lo)} … ${tr(r.hi)}</td><td class="n">${tr(r.sd)}</td></tr>`;
+ });
+ document.getElementById("tbl").innerHTML=s;
+}
+
+slope(); scatter(); seedBtns(); strip(); table();
+</script>
+</body>
+</html>

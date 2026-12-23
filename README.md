@@ -3,6 +3,10 @@
 Standard MM-GBSA rescoring of public crystal structures. A methods exercise, not a
 new scientific finding.
 
+**Live page:** https://officeofalper.github.io/mmgbsa-rescoring/web/ — the ranking, the
+seed scatter and the per-receptor numbers, with a control that lets you pick a single seed
+and watch the ordering change. No installation needed.
+
 ## 1. The question this answers
 
 The companion project [sirt-docking](https://github.com/officeofalper/sirt-docking)
@@ -147,6 +151,8 @@ anyone from 5MAT.
 | `figures.py` | Figure 1 |
 | `PREREGISTRATION.md` | predictions, written before the first result |
 | `results/mmgbsa.json` | every energy, every seed |
+| `make_web_data.py` | builds `web/data.js` from the results |
+| `web/index.html` | the interactive page |
 
 Poses and receptors come from [sirt-docking](https://github.com/officeofalper/sirt-docking);
 that repository must sit beside this one for the scripts to run.
