@@ -62,12 +62,35 @@ def receptor(pid):
 
 
 def ligand(pid, seed):
-    """Top-scored pose of this run, with hydrogens placed on it."""
+    """Top-scored pose of this run, with hydrogens placed on it.
+
+    Vina writes its modes in rank order, so conformer 0 is the top pose.
+
+    The first version of this function tried to discard the other eight with
+
+        while mol.GetNumConformers() > 1:
+            mol.RemoveConformer(mol.GetConformers()[-1].GetId())
+
+    which does NOT leave conformer 0: RDKit re-indexes the tuple as conformers
+    are removed, so the loop deletes 0..7 and keeps the ninth-ranked pose. Every
+    number in the withdrawn version of this study was computed that way - for
+    4RMH seed 1, a pose 10.6 A from the crystal rather than 0.36 A. The assert
+    below is here so the same thing cannot happen quietly again.
+    """
     import docking as D
-    mol = D.poses_from_pdbqt(os.path.join(WORK, f"dock_{pid}_s{seed}.pdbqt"))
-    mol = Chem.Mol(mol)                                   # conformer 0 = top pose
-    while mol.GetNumConformers() > 1:
-        mol.RemoveConformer(mol.GetConformers()[-1].GetId())
+    poses = D.poses_from_pdbqt(os.path.join(WORK, f"dock_{pid}_s{seed}.pdbqt"))
+    want = np.array(poses.GetConformer(0).GetPositions(), copy=True)
+
+    mol = Chem.Mol(poses)
+    for cid in [c.GetId() for c in mol.GetConformers()]:
+        if cid != 0:
+            mol.RemoveConformer(cid)
+    assert mol.GetNumConformers() == 1, f"{pid} s{seed}: {mol.GetNumConformers()} conformers left"
+    got = mol.GetConformers()[0].GetPositions()
+    assert np.allclose(got, want, atol=1e-6), (
+        f"{pid} s{seed}: kept a conformer that is not Vina's top pose "
+        f"(max atom displacement {np.abs(got - want).max():.3f} A)")
+
     mol = Chem.AddHs(mol, addCoords=True)
     return mol
 
