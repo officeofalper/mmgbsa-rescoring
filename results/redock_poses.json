@@ -1,0 +1,247 @@
+{
+ "4RMH_s1": {
+  "pdb": "4RMH",
+  "seed": 1,
+  "score": -12.19,
+  "rmsd": 0.35615011949613645,
+  "n_modes": 9
+ },
+ "4RMH_s2": {
+  "pdb": "4RMH",
+  "seed": 2,
+  "score": -12.27,
+  "rmsd": 0.3413913168889253,
+  "n_modes": 9
+ },
+ "4RMH_s3": {
+  "pdb": "4RMH",
+  "seed": 3,
+  "score": -12.27,
+  "rmsd": 0.40772006183986353,
+  "n_modes": 9
+ },
+ "4RMH_s4": {
+  "pdb": "4RMH",
+  "seed": 4,
+  "score": -12.22,
+  "rmsd": 0.35543695030026806,
+  "n_modes": 9
+ },
+ "4RMH_s5": {
+  "pdb": "4RMH",
+  "seed": 5,
+  "score": -12.27,
+  "rmsd": 0.36511978099579423,
+  "n_modes": 9
+ },
+ "4RMG_s1": {
+  "pdb": "4RMG",
+  "seed": 1,
+  "score": -10.18,
+  "rmsd": 9.173821778341967,
+  "n_modes": 9
+ },
+ "4RMG_s2": {
+  "pdb": "4RMG",
+  "seed": 2,
+  "score": -10.86,
+  "rmsd": 0.5738949085461074,
+  "n_modes": 9
+ },
+ "4RMG_s3": {
+  "pdb": "4RMG",
+  "seed": 3,
+  "score": -11.38,
+  "rmsd": 0.7920269356263397,
+  "n_modes": 9
+ },
+ "4RMG_s4": {
+  "pdb": "4RMG",
+  "seed": 4,
+  "score": -11.35,
+  "rmsd": 0.6922384953575915,
+  "n_modes": 9
+ },
+ "4RMG_s5": {
+  "pdb": "4RMG",
+  "seed": 5,
+  "score": -11.26,
+  "rmsd": 0.7852857423636299,
+  "n_modes": 9
+ },
+ "1J8F_s1": {
+  "pdb": "1J8F",
+  "seed": 1,
+  "score": -8.595,
+  "rmsd": 11.18395405008415,
+  "n_modes": 9
+ },
+ "1J8F_s2": {
+  "pdb": "1J8F",
+  "seed": 2,
+  "score": -8.586,
+  "rmsd": 11.179559020978246,
+  "n_modes": 9
+ },
+ "1J8F_s3": {
+  "pdb": "1J8F",
+  "seed": 3,
+  "score": -8.626,
+  "rmsd": 11.17006444377503,
+  "n_modes": 9
+ },
+ "1J8F_s4": {
+  "pdb": "1J8F",
+  "seed": 4,
+  "score": -8.608,
+  "rmsd": 11.589932028923304,
+  "n_modes": 9
+ },
+ "1J8F_s5": {
+  "pdb": "1J8F",
+  "seed": 5,
+  "score": -8.644,
+  "rmsd": 11.569227817025743,
+  "n_modes": 9
+ },
+ "3ZGO_s1": {
+  "pdb": "3ZGO",
+  "seed": 1,
+  "score": -8.705,
+  "rmsd": 8.349889367169672,
+  "n_modes": 9
+ },
+ "3ZGO_s2": {
+  "pdb": "3ZGO",
+  "seed": 2,
+  "score": -8.599,
+  "rmsd": 8.391531395112338,
+  "n_modes": 9
+ },
+ "3ZGO_s3": {
+  "pdb": "3ZGO",
+  "seed": 3,
+  "score": -8.65,
+  "rmsd": 8.42530224180383,
+  "n_modes": 9
+ },
+ "3ZGO_s4": {
+  "pdb": "3ZGO",
+  "seed": 4,
+  "score": -8.26,
+  "rmsd": 10.936683982063984,
+  "n_modes": 9
+ },
+ "3ZGO_s5": {
+  "pdb": "3ZGO",
+  "seed": 5,
+  "score": -8.291,
+  "rmsd": 10.926304212919371,
+  "n_modes": 9
+ },
+ "3ZGV_s1": {
+  "pdb": "3ZGV",
+  "seed": 1,
+  "score": -10.41,
+  "rmsd": 9.693687189791708,
+  "n_modes": 9
+ },
+ "3ZGV_s2": {
+  "pdb": "3ZGV",
+  "seed": 2,
+  "score": -10.31,
+  "rmsd": 9.502519406172286,
+  "n_modes": 9
+ },
+ "3ZGV_s3": {
+  "pdb": "3ZGV",
+  "seed": 3,
+  "score": -9.374,
+  "rmsd": 5.4317379109399875,
+  "n_modes": 9
+ },
+ "3ZGV_s4": {
+  "pdb": "3ZGV",
+  "seed": 4,
+  "score": -10.46,
+  "rmsd": 9.663065312173254,
+  "n_modes": 9
+ },
+ "3ZGV_s5": {
+  "pdb": "3ZGV",
+  "seed": 5,
+  "score": -9.896,
+  "rmsd": 9.684746750400604,
+  "n_modes": 9
+ },
+ "5MAT_s1": {
+  "pdb": "5MAT",
+  "seed": 1,
+  "score": -12.59,
+  "rmsd": 9.693566629996608,
+  "n_modes": 9
+ },
+ "5MAT_s2": {
+  "pdb": "5MAT",
+  "seed": 2,
+  "score": -12.56,
+  "rmsd": 9.67919365423069,
+  "n_modes": 9
+ },
+ "5MAT_s3": {
+  "pdb": "5MAT",
+  "seed": 3,
+  "score": -12.12,
+  "rmsd": 8.710166379133428,
+  "n_modes": 9
+ },
+ "5MAT_s4": {
+  "pdb": "5MAT",
+  "seed": 4,
+  "score": -12.13,
+  "rmsd": 8.720391887273207,
+  "n_modes": 9
+ },
+ "5MAT_s5": {
+  "pdb": "5MAT",
+  "seed": 5,
+  "score": -12.74,
+  "rmsd": 9.706996670534451,
+  "n_modes": 9
+ },
+ "9FDR_s1": {
+  "pdb": "9FDR",
+  "seed": 1,
+  "score": -10.53,
+  "rmsd": 3.5022599465164954,
+  "n_modes": 9
+ },
+ "9FDR_s2": {
+  "pdb": "9FDR",
+  "seed": 2,
+  "score": -10.43,
+  "rmsd": 3.478503441922145,
+  "n_modes": 9
+ },
+ "9FDR_s3": {
+  "pdb": "9FDR",
+  "seed": 3,
+  "score": -10.5,
+  "rmsd": 3.448274375297736,
+  "n_modes": 9
+ },
+ "9FDR_s4": {
+  "pdb": "9FDR",
+  "seed": 4,
+  "score": -10.5,
+  "rmsd": 3.445573057054535,
+  "n_modes": 9
+ },
+ "9FDR_s5": {
+  "pdb": "9FDR",
+  "seed": 5,
+  "score": -10.45,
+  "rmsd": 3.4775048006651974,
+  "n_modes": 9
+ }
+}
