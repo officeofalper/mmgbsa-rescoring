@@ -1,3 +1,27 @@
+> ## ⚠ Withdrawn, 30 December 2026 — the results below are not valid
+>
+> `mmgbsa.py` rescored the wrong pose. `ligand()` was meant to keep Vina's
+> top-ranked pose and discard the rest; the loop that removed the others left the
+> **last** conformer instead — the ninth of nine. For 4RMH seed 1 that pose sits
+> **10.6 Å** from the crystal, not 0.36 Å. Every number in Sections 4–6 was computed
+> on a pose the study never meant to score, and the "pose RMSD" column of the results
+> table belongs to a *different* pose than the ΔG beside it.
+>
+> This also dissolves the headline. The five 4RMH poses that "differ from one another
+> by 0.06 Å" were the ninth-ranked poses, which are about **7 Å** apart. A 7.8 kcal/mol
+> spread across poses that far apart is ordinary, and says nothing about the method's
+> noise. The true pairwise separation of the **top** poses is 0.06–0.13 Å (median 0.12),
+> measured directly — the stored results only ever held each pose's distance to the
+> crystal, which does not pin down their distance to each other.
+>
+> What still stands: the question, and the sirt-docking result that motivates it
+> (Section 1). The docking score really did put a 9.67 Å answer first.
+>
+> The study is being re-run with the correct poses. Because the environment was
+> rebuilt in the meantime, package versions have moved and the regenerated poses are
+> not bit-identical to the originals, so the re-run will be reported as a **new run**,
+> not as corrected values of the old one.
+
 # Does a better energy function fix what the docking score got wrong?
 
 Standard MM-GBSA rescoring of public crystal structures. A methods exercise, not a

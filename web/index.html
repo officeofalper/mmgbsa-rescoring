@@ -73,6 +73,11 @@ svg{width:100%;height:auto;display:block}
 .rule{border-left:4px solid var(--accent);background:var(--panel);border-radius:0 12px 12px 0;padding:14px 18px;margin-top:12px}
 .rule.old{border-left-color:var(--muted);opacity:.75}
 .flag{margin-top:10px;font-size:14px;border-left:3px solid var(--warn);padding:8px 12px;background:var(--card);border-radius:0 10px 10px 0;color:var(--muted)}
+.pulled{border-left:5px solid var(--warn);background:light-dark(#fdf3f7,#2a1622);
+ border-radius:0 14px 14px 0;padding:16px 20px;margin-top:18px}
+.pulled h2{color:var(--warn);font-size:19px;margin-bottom:8px}
+.pulled p{margin:0 0 10px;font-size:15px}
+.pulled p:last-child{margin-bottom:0}
 figure{margin:14px 0 0}
 figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
 figcaption{font-size:13px;color:var(--muted);margin-top:8px}
@@ -89,6 +94,12 @@ footer a{color:var(--accent)}
    <p class="lede">Bir docking skoru yanlış cevabı birinci sıraya koymuştu. Bir üst basamağı denedim.</p>
   </div>
   <span class="note">Standart yazılım, halka açık yapılar &middot; yöntem alıştırması, yeni bulgu değil</span>
+  <div class="pulled">
+   <h2>Bu sayfadaki sonuçlar geri çekildi &mdash; 30 Aralık 2026</h2>
+   <p><b>Yanlış poz skorlanmış.</b> <code>mmgbsa.py</code> içindeki <code>ligand()</code>, Vina'nın en iyi pozunu tutup kalanını atmak için yazılmıştı; diğerlerini silen döngü geriye <b>sonuncu</b> konformeri bıraktı &mdash; dokuzdan dokuzuncusunu. 4RMH tohum 1'de o poz kristal pozdan <b>10,6 Å</b> uzakta, 0,36 Å değil.</p>
+   <p>Bu, sayfanın ana iddiasını da çürütüyor. "Birbirinden 0,06 Å farklı" denen beş poz, dokuzuncu sıradaki pozlardı ve birbirlerinden yaklaşık <b>7 Å</b> uzaktalar. O kadar farklı pozların 7,8 kcal/mol'e yayılması olağan bir şey; yöntemin gürültüsü hakkında bir şey söylemiyor. <b>En iyi</b> pozların gerçek ikili ayrımı 0,06&ndash;0,13 Å (medyan 0,12) &mdash; doğrudan ölçüldü.</p>
+   <p><b>Ayakta kalan:</b> sorunun kendisi ve onu doğuran sirt-docking sonucu. Docking skoru gerçekten 9,67 Å'lık bir cevabı birinci sıraya koymuştu. Çalışma doğru pozlarla yeniden koşuluyor; ortam yeniden kurulduğu ve paket sürümleri değiştiği için sonuç, eski sayıların düzeltilmiş hali olarak değil <b>yeni bir koşum</b> olarak raporlanacak.</p>
+  </div>
  </div>
 </section>
 
