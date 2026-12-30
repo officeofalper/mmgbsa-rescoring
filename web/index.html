@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daha iyi bir enerji fonksiyonu hatayı düzeltir mi?</title>
+<title>Does a better energy function fix what the docking score got wrong?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -90,182 +90,176 @@ footer a{color:var(--accent)}
 <section class="band top">
  <div class="wrap">
   <div>
-   <h1>Daha iyi bir enerji fonksiyonu hatayı düzeltir mi?</h1>
-   <p class="lede">Bir docking skoru yanlış cevabı birinci sıraya koymuştu. Bir üst basamağı denedim.</p>
+   <h1>Does a better energy function fix what the docking score got wrong?</h1>
+   <p class="lede">A docking score put a wrong answer first. I tried the next rung up.</p>
   </div>
-  <span class="note">Standart yazılım, halka açık yapılar &middot; yöntem alıştırması, yeni bulgu değil</span>
+  <span class="note">Standard software, public structures &middot; a methods exercise, not a new finding</span>
+ </div>
+ <div class="wrap">
   <div class="pulled">
-   <h2>Bu sayfadaki sonuçlar geri çekildi &mdash; 30 Aralık 2026</h2>
-   <p><b>Yanlış poz skorlanmış.</b> <code>mmgbsa.py</code> içindeki <code>ligand()</code>, Vina'nın en iyi pozunu tutup kalanını atmak için yazılmıştı; diğerlerini silen döngü geriye <b>sonuncu</b> konformeri bıraktı &mdash; dokuzdan dokuzuncusunu. 4RMH tohum 1'de o poz kristal pozdan <b>10,6 Å</b> uzakta, 0,36 Å değil.</p>
-   <p>Bu, sayfanın ana iddiasını da çürütüyor. "Birbirinden 0,06 Å farklı" denen beş poz, dokuzuncu sıradaki pozlardı ve birbirlerinden yaklaşık <b>7 Å</b> uzaktalar. O kadar farklı pozların 7,8 kcal/mol'e yayılması olağan bir şey; yöntemin gürültüsü hakkında bir şey söylemiyor. <b>En iyi</b> pozların gerçek ikili ayrımı 0,06&ndash;0,13 Å (medyan 0,12) &mdash; doğrudan ölçüldü.</p>
-   <p><b>Ayakta kalan:</b> sorunun kendisi ve onu doğuran sirt-docking sonucu. Docking skoru gerçekten 9,67 Å'lık bir cevabı birinci sıraya koymuştu. Çalışma doğru pozlarla yeniden koşuluyor; ortam yeniden kurulduğu ve paket sürümleri değiştiği için sonuç, eski sayıların düzeltilmiş hali olarak değil <b>yeni bir koşum</b> olarak raporlanacak.</p>
+   <h2>This page said the opposite for eleven days</h2>
+   <p>The first version of this study rescored the <b>ninth-ranked</b> pose instead of the top one, and concluded that the repair was lost inside the method's own noise. It was not. The bug, and how a reader's question exposed it, are at the bottom of this page. The withdrawn numbers are kept in the repository rather than deleted.</p>
   </div>
  </div>
 </section>
 
 <section class="band">
  <div class="wrap">
-  <h2>Sınanan soru</h2>
-  <p>Önceki çalışmamda (<a href="https://github.com/officeofalper/sirt-docking">sirt-docking</a>) SirReal2'yi yedi farklı SIRT2 yapısına dockladım. <b>Bütün çalışmanın en iyi skoru yanlış cevaba aitti:</b> 5MAT ligandı kristal pozundan 9,67 Å uzağa koydu ve −12,45 kcal/mol aldı; doğru alıcı 4RMH ise −12,19 alıp 0,35 Å'da kaldı. Gerçek bir sanal taramada elinizdeki tek şey skordur, dolayısıyla bu ikisini ayıramayan bir skor küçük bir sorun değil.</p>
-  <p>İki ihtimal var. Ya Vina'nın ampirik skorlama fonksiyonu fazla kaba — o zaman daha fiziksel bir fonksiyon bunu düzeltmeli — ya da sorun skorlamadan derin ve rijit bir alıcı üzerinde hesaplanan hiçbir enerji fonksiyonu işe yaramaz.</p>
-  <div class="rule"><p><b>MM-GBSA</b> bu testin doğal adayı: moleküler mekanik etkileşim enerjisi artı genelleştirilmiş-Born sürekli ortam çözücüsü, minimize edilmiş bir yapı üzerinde. Docking skoru ile serbest enerji pertürbasyonu arasındaki basamak — ve FEP'e vakit harcamadan önce çalışan bir grubun uzanacağı şey.</p></div>
+  <h2>The question</h2>
+  <p>In the companion project (<a href="https://github.com/officeofalper/sirt-docking">sirt-docking</a>) I docked SirReal2, a selective SIRT2 inhibitor, into seven crystal structures of the same protein. <b>The best score in the whole study belonged to a wrong answer:</b> 5MAT placed the ligand 9.69 Å from where it actually binds and scored &minus;12.74 kcal/mol, while the correct receptor 4RMH scored &minus;12.27 and was right to 0.36 Å. In a real virtual screen the score is all you have, so a score that cannot separate those two is not a small problem.</p>
+  <p>Two things could be wrong. Either the empirical scoring function is too crude &mdash; in which case something more physical should fix it &mdash; or the trouble is deeper than scoring, and no energy function evaluated on a rigid receptor can help.</p>
+  <div class="rule"><p><b>MM-GBSA</b> is the natural test: molecular mechanics interaction energy plus generalised-Born continuum solvation, on a minimised structure. It sits between a docking score and free-energy perturbation in both accuracy and cost, which is exactly what makes the question practical &mdash; it is the rung a working group reaches for before spending FEP time.</p></div>
  </div>
 </section>
 
 <section class="band">
  <div class="wrap">
-  <h2>1. Ne yapıldı</h2>
-  <p>Hiçbir şey yeniden docklanmadı. Pozlar tam olarak sirt-docking'in ürettiği pozlar: yedi alıcının her biri için beş tohumun her birinden en iyi skorlu poz, toplam <b>35 kompleks</b>.</p>
+  <h2>1. What was done</h2>
+  <p>Seven receptors, five Vina seeds each, the top-scored pose of each run: <b>35 complexes</b>. Only the energy function changes; the ligand, the box and the protocol are sirt-docking's.</p>
   <table>
-   <tr><th>Protein</th><td>Amber ff14SB, PDBFixer ile pH 7,4'te protonlandı, ilmek yeniden kurulmadı</td></tr>
-   <tr><th>Ligand</th><td>OpenFF 2.2.0, kısmi yükler NAGL'den (AM1-BCC kalitesi, QM gerekmiyor)</td></tr>
-   <tr><th>Çözücü</th><td>OBC2 örtük, kesme yarıçapı yok</td></tr>
-   <tr><th>Minimizasyon</th><td>kısıtlı, 1500 adım; ligandın 8 Å ötesindeki protein donduruldu</td></tr>
-   <tr><th>Enerjiler</th><td>tek yörüngeli: kompleks, alıcı ve ligand <b>aynı</b> koordinatlardan</td></tr>
-   <tr><th>Entropi</th><td>yok (son bölüme bakın)</td></tr>
+   <tr><th>Protein</th><td>Amber ff14SB, protonated at pH 7.4 with PDBFixer, loops not rebuilt</td></tr>
+   <tr><th>Ligand</th><td>OpenFF 2.2.0, partial charges from NAGL (AM1-BCC quality, no QM)</td></tr>
+   <tr><th>Solvent</th><td>OBC2 implicit, no cutoff</td></tr>
+   <tr><th>Minimisation</th><td>restrained, 1500 steps; protein beyond 8 Å of the ligand frozen</td></tr>
+   <tr><th>Energies</th><td>single-trajectory: complex, receptor and ligand from the <b>same</b> coordinates</td></tr>
+   <tr><th>Entropy</th><td>none (see the last section)</td></tr>
   </table>
-  <div class="read"><p><b>Uzak proteini dondurmak</b> bu işi iki CPU çekirdeğinde yapılabilir kılan şey — ve dürüst olanı da bu: burada yapılan, docking'in bulduğu pozun yeniden skorlanması, daha iyi bir poz için ikinci bir arama değil. Sonucu değiştirmiyor: 4RMH tohum 1'in dondurulmamış tam minimizasyonu ΔG = −47,74 kcal/mol veriyor, dondurulmuş hali −48,05.</p></div>
-  <div class="flag">Tek yörüngeli MM-GBSA, dondurulmuş proteinin gerilimini hem E(kompleks) hem E(alıcı) içinde bırakır ve orada birbirini götürür. Mutlak enerjilerin büyük ve pozitif, ΔG'nin değil olmasının sebebi bu.</div>
+  <div class="read"><p><b>Freezing the distant protein</b> is what makes this run on two CPU cores, and it is the honest choice: this rescores the pose docking found, rather than searching for a better one. It is not free. An unfrozen full minimisation of 4RMH seed 1 gives <span id="unf"></span> against the frozen <span id="frz"></span> &mdash; about one seed's worth of uncertainty. Well inside the gap this study turns on, but worth knowing before reusing the protocol.</p></div>
+  <div class="flag">Single-trajectory MM-GBSA leaves the frozen protein's strain in both E(complex) and E(receptor), where it cancels. That is why the absolute energies in the results file are large and positive while ΔG is not.</div>
  </div>
 </section>
 
 <section class="band">
  <div class="wrap">
-  <h2>2. Sıralama düzeliyor</h2>
-  <p>Medyan ΔG'ye göre 4RMH artık 5MAT'ın <b>2,66 kcal/mol</b> önünde — Vina'da 0,26 kcal/mol gerisindeydi. Yani sıralama doğru.</p>
+  <h2>2. The inversion is repaired</h2>
+  <p>On median ΔG, 4RMH now leads 5MAT by <b id="gapx"></b> kcal/mol. Under Vina it trailed by 0.47.</p>
   <div class="two">
-   <div class="plot"><h3>Sıra değişimi</h3><p class="sub">1 = en iyi enerji &middot; kalın çizgiler 4RMH ve 5MAT</p><div id="pSlope"></div></div>
-   <div class="plot"><h3>ΔG ↔ poz doğruluğu</h3><p class="sub" id="subScat"></p><div id="pScat"></div></div>
+   <div class="plot"><h3>Rank, before and after</h3><p class="sub">1 = best energy &middot; thick lines 4RMH and 5MAT</p><div id="pSlope"></div></div>
+   <div class="plot"><h3>ΔG against pose accuracy</h3><p class="sub" id="subScat"></p><div id="pScat"></div></div>
   </div>
-  <div class="read"><p id="hov">Noktaların üstüne gelince ayrıntı burada görünür. Sağdaki grafikte yatay eksen docking'in bulduğu en iyi pozun kristal pozdan sapması, dikey eksen medyan ΔG. Kesikli çizgi 2 Å başarı eşiği.</p></div>
- </div>
-</section>
-
-<section class="band">
- <div class="wrap">
-  <h2>3. Ama düzelme kendi gürültüsünün içinde kalıyor</h2>
-  <p>4RMH'nin beş yeniden skorlanmış pozu birbirinden yalnızca <b>0,06 Å</b> farklı (0,32–0,37 Å RMSD) — pratikte aynı cevap. Buna rağmen ΔG'leri <b>7,8 kcal/mol</b> aralığa yayılıyor (standart sapma 3,03). Yöntemin ayırması beklenen fark 2,66 kcal/mol.</p>
-  <p>Tohumu değiştirin: aynı veriden çıkan sıralama değişiyor.</p>
+  <div class="read"><p id="hov">Hover a point for detail. On the right, the horizontal axis is how far the docked pose sits from the crystal pose and the vertical axis is median ΔG; the dashed line is the 2 Å success threshold.</p></div>
+  <p>The preregistered criterion was that <b>4RMH must beat 5MAT by more than the spread of 4RMH's own five values</b>. That spread is <b id="sprx"></b> kcal/mol. The two sets of five do not overlap at all: 5MAT's best value is <b id="b5"></b> and 4RMH's worst is <b id="w4"></b>, leaving <b id="corx"></b> kcal/mol between them. A one-sided Mann–Whitney test gives p = <b id="p1x"></b>.</p>
   <div class="lab">
    <div class="ctrl">
-    <div class="grp">Hangi koşu</div>
+    <div class="grp">Which run</div>
     <div class="rowbtn" id="seedbtn"></div>
-    <p class="lede" style="font-size:14px;margin-top:4px">Her alıcı için beş bağımsız docking tohumu var. Her tohumun en iyi pozu ayrı ayrı yeniden skorlandı.</p>
+    <p class="lede" style="font-size:14px;margin-top:4px">Each receptor was docked with five independent seeds and the top pose of each was rescored separately. Pick one and the ranking redraws from that seed alone.</p>
    </div>
    <div class="stage">
     <div class="stats">
      <div class="stat"><b id="s4">—</b><span>4RMH ΔG</span></div>
      <div class="stat"><b id="s5">—</b><span>5MAT ΔG</span></div>
-     <div class="stat"><b id="sv">—</b><span>4RMH önde mi</span></div>
-     <div class="stat"><b id="sr">—</b><span>4RMH sırası</span></div>
+     <div class="stat"><b id="sv">—</b><span>4RMH ahead</span></div>
+     <div class="stat"><b id="sr">—</b><span>4RMH rank</span></div>
     </div>
     <div class="plot" style="margin-top:12px"><div id="pStrip"></div></div>
    </div>
   </div>
-  <div class="read"><p><b>Beş tohumun ikisinde 5MAT önde.</b> 5MAT'ın en iyi pozu (−45,05) 4RMH'nin en kötüsünü (−40,23) geçiyor, iki dağılım örtüşüyor ve beşerlik iki küme üzerinde tek yönlü Mann–Whitney testi p = 0,075 veriyor (çift yönlü 0,15). Önceden yazılan ölçüt şuydu: <b>4RMH, 5MAT'ı tohum saçılımından büyük bir farkla geçmeli.</b> Geçmiyor.</p></div>
-  <div class="flag">7,8 kcal/mol rakamı yalnızca 4RMH'ye ait ve bu bilinçli: beş pozu birbirinin neredeyse aynısı olan tek alıcı o, dolayısıyla saçılımı bu yöntemin <i>aynı</i> cevaba ne yaptığının en temiz ölçüsü. Diğerlerinde beş poz birbirinin yerine geçmiyor — 5MAT'ınki 1,0 Å, 3ZGV'ninki 3,8 Å, 4RMG'ninki 7,7 Å yayılıyor — orada saçılım yöntem gürültüsüyle gerçek poz farkını karıştırır.</div>
+  <div class="read"><p><b>Every seed gives the same answer.</b> That is the thing the withdrawn version could not say: there, two seeds of five put 5MAT ahead. The second inversion is gone too &mdash; 4RMG, mostly correct at a median 0.79 Å, now sits above 9FDR, which is 3.5 Å wrong in every run.</p></div>
  </div>
 </section>
 
 <section class="band">
  <div class="wrap">
-  <h2>4. Hâlâ yanlış bir alıcıyı doğru olanın üstüne koyuyor — ama bu karşılaştırmanın kendi kusuru var</h2>
-  <div class="vs">
-   <div class="card">
-    <h3>9FDR</h3>
-    <p class="lede" style="font-size:14px">apo, cebi açık</p>
-    <div class="kv">
-     <span>Poz RMSD</span><b>3,48 Å — her koşuda</b>
-     <span>Medyan ΔG</span><b class="bad">−39,22</b>
-     <span>Poz yayılımı</span><b>0,02 Å</b>
-    </div>
-    <p style="font-size:14px;margin-top:10px">Tutarlı biçimde yanlış.</p>
-   </div>
-   <div class="mid">&gt;</div>
-   <div class="card">
-    <h3>4RMG</h3>
-    <p class="lede" style="font-size:14px">holo, SirReal analoğu ile çözülmüş</p>
-    <div class="kv">
-     <span>Poz RMSD</span><b>0,74 &middot; 0,88 &middot; 0,90 &middot; 2,27 &middot; 8,41 Å</b>
-     <span>Medyan ΔG</span><b>−36,68</b>
-     <span>En iyi ΔG</span><b>−37,28 (8,41 Å'lık pozdan)</b>
-    </div>
-    <p style="font-size:14px;margin-top:10px">Tutarsız: beşte üçü 2 Å eşiğini geçiyor.</p>
-   </div>
+  <h2>3. The method is quiet when the pose is quiet</h2>
+  <p>This is the part the withdrawn version got backwards. Where the five poses of a receptor really are the same answer, the five energies are too.</p>
+  <div class="two">
+   <div class="plot"><h3>Energy scatter follows pose scatter</h3><p class="sub" id="subSpread"></p><div id="pSpread"></div></div>
+   <div class="plot"><h3>Per receptor</h3><p class="sub">pose spread against ΔG standard deviation</p><table id="tbl2"></table></div>
   </div>
-  <div class="read"><p>Yani bu karşılaştırma <b>yanlışla doğru arasında değil</b>, tutarlı biçimde yanlış olanla tutarsız olan arasında. 4RMG'nin tabloya giren medyanı 2,27 Å'lık pozdan geliyor ve o pozun kendisi bir başarısızlık; en iyi ΔG'si ise en kötü pozuna ait. İki yer değiştirmenin zayıf olanı bu.</p></div>
+  <p>Vina's own seed-to-seed standard deviations on these receptors run 0.02&ndash;0.51 kcal/mol, so on a fixed pose MM-GBSA sits in the same band &mdash; not an order of magnitude worse, which is what the withdrawn version reported.</p>
+  <div class="read"><p><b>1J8F makes the point in miniature.</b> Its five poses fall into two groups, three at 11.17&ndash;11.18 Å and two at 11.57&ndash;11.59 Å, and its five energies split the same way: &minus;34.72, &minus;34.58, &minus;34.43 against &minus;29.09, &minus;28.94. The method is not adding noise there; it is reporting a real difference between poses.</p></div>
  </div>
 </section>
 
 <section class="band">
  <div class="wrap">
-  <h2>5. Doğrulukla ilişki iyileşiyor ama zayıf kalıyor</h2>
-  <p>ΔG ile poz RMSD arasındaki Spearman ρ = <b>+0,68</b> (p = 0,09); Vina'nınki +0,46 (p = 0,29) idi. Yedi yapı üzerinde. Daha iyi, ve anlamlı değil.</p>
-  <p><b>MM-GBSA docking skorundan yaklaşık on kat gürültülü.</b> Vina'nın bu yedi alıcıdaki beş tohumluk standart sapmaları 0,01–0,47 kcal/mol arasındaydı. Buradakiler 1,86–3,38. Her pozu ayrı ayrı minimize etmek ångström altı farkları kilokaloriye çeviriyor.</p>
+  <h2>4. What is still not established</h2>
+  <p>Ranking by ΔG is not the same as ranking by correctness. Across the seven structures, Spearman ρ between median ΔG and median pose RMSD is <b id="rg2"></b> (p = <b id="pg2"></b>) &mdash; better than Vina's <b id="rv2"></b>, and not significant either way. The ordering is not monotonic in RMSD: 3ZGO is 8.4 Å wrong and scores &minus;32.20, while 5MAT is 9.7 Å wrong and scores &minus;49.91.</p>
+  <div class="rule"><p>The reading that fits is that ΔG measures <b>how well the pocket holds the ligand</b>, not how close the pose is to the crystal. 5MAT's induced pocket really does bind SirReal2 well. 4RMH simply binds it better &mdash; and on this target that is enough.</p></div>
   <figure>
-   <img src="fig1_rescoring.png" alt="Üç panel: sıra değişimi, alıcı başına beş poz, ΔG ile poz RMSD ilişkisi">
-   <figcaption>Depodaki Şekil 1. A: Vina'dan MM-GBSA'ya sıra değişimi. B: alıcı başına beş poz; gölgeli bant 4RMH ile 5MAT'ın örtüştüğü aralık. C: ΔG ile poz RMSD.</figcaption>
+   <img src="fig1_rescoring.png" alt="Three panels: rank change, the five energies per receptor, and energy spread against pose spread">
+   <figcaption>Figure 1 from the repository. (A) rank under Vina and under MM-GBSA. (B) the five energies per receptor; the arrow marks the gap between 4RMH's worst and 5MAT's best. (C) spread in energy against spread in pose.</figcaption>
   </figure>
-  <h3 style="margin-top:22px">Tüm sayılar</h3>
+  <h3 style="margin-top:22px">All the numbers</h3>
   <table id="tbl"></table>
  </div>
 </section>
 
 <section class="band">
  <div class="wrap">
-  <h2>Önceden yazılan tahminler</h2>
-  <p>Tahminler ilk sonuç görülmeden önce <a href="https://github.com/officeofalper/mmgbsa-rescoring/blob/main/PREREGISTRATION.md">PREREGISTRATION.md</a>'ye yazıldı.</p>
+  <h2>Predictions written in advance</h2>
+  <p>Four predictions and a falsification criterion went into <a href="https://github.com/officeofalper/mmgbsa-rescoring/blob/main/PREREGISTRATION_rerun.md">PREREGISTRATION_rerun.md</a> before this run.</p>
   <table>
-   <tr><th style="width:3em"></th><th>tahmin</th><th>sonuç</th></tr>
-   <tr><td class="n">1</td><td>5MAT tersliği ayakta kalır</td><td><b>yanlışlanmadı</b>, önceden konan ölçüte göre — medyanlar yer değiştiriyor, dağılımlar ayrışmıyor</td></tr>
-   <tr><td class="n">2</td><td>ΔG doğruyu yanlıştan ayıramaz, |ρ| ≤ 0,5</td><td><b>desteklenmedi</b>: ρ = +0,68, ama n = 7'de p = 0,09 ve 9FDR hâlâ 4RMG'nin üstünde. Buna &quot;yanlış&quot; demek, n = 7'lik bir ρ'yu yönden fazlası saymak olur</td></tr>
-   <tr><td class="n">3</td><td>alıcıların en az yarısında tohum saçılımı &gt; 1 kcal/mol</td><td><b>doğru</b>, yedisinde de</td></tr>
-   <tr><td class="n">4</td><td>iki apo alıcı en az negatif ΔG'yi verir</td><td><b>doğru</b>: 1J8F ve 3ZGO sonuncu</td></tr>
+   <tr><th style="width:3em"></th><th>prediction</th><th>outcome</th></tr>
+   <tr><td class="n">1</td><td>4RMH's five ΔG span under 2 kcal/mol</td><td><b>right</b> — 0.85</td></tr>
+   <tr><td class="n">2</td><td>4RMH first, ahead of 5MAT by more than 2.66</td><td><b>right</b> — first, by 9.59</td></tr>
+   <tr><td class="n">3</td><td>ρ(ΔG, pose RMSD) exceeds +0.68</td><td><b>wrong</b> — it fell, to +0.61</td></tr>
+   <tr><td class="n">4</td><td>the "ten times noisier than Vina" claim does not survive</td><td><b>right</b>, with a caveat: it dies on fixed poses, but large spreads remain where the poses genuinely differ</td></tr>
   </table>
-  <div class="flag">Bu tahminleri ben değil, çalışmayı birlikte kurduğum asistan yazdı; dosyada da öyle duruyor. Kendi tahminlerimi bir sonraki projede, sonuçlara bakmadan önce yazacağım.</div>
+  <p>Prediction 3 was wrong for an interesting reason. The expectation was that pairing each ΔG with the RMSD of the pose it was actually computed on would tighten the correlation. It did not, because what ΔG tracks is pocket quality rather than pose accuracy, and the two come apart at 5MAT.</p>
+  <div class="flag">These predictions were written by the assistant I built the study with, not by me, and the file says so. The section left for my own predictions is empty, because I did not fill it before the numbers landed. I will write my own first on the next project.</div>
  </div>
 </section>
 
 <section class="band">
  <div class="wrap">
-  <h2>Bu ne anlama geliyor</h2>
-  <div class="rule old"><p><b>Sorulan:</b> Zayıf halka skorlama fonksiyonu muydu?</p></div>
-  <div class="rule"><p><b>Cevap:</b> <i>Kısmen, ve işe yarar biçimde değil.</i> Daha fiziksel fonksiyon doğru alıcıyı gerçekten öne alıyor, ama kendi gürültüsünden küçük bir farkla — yani kimse buna dayanarak karar veremezdi. Bu karşılaştırmadan karar çıkarmak pahalı basamağı gerektirir: serbest enerji pertürbasyonu ya da dengi, ortadaki değil.</p></div>
-  <p style="margin-top:14px">Bunu olumsuz yönüyle bilmek işe yarar, çünkü MM-GBSA ile yeniden skorlama docking sonrası ucuz bir filtre olarak <b>rutin biçimde</b> kullanılıyor. Bu hedefte, bu yapılarda, kimseyi 5MAT'tan kurtarmazdı.</p>
+  <h2>The correction</h2>
+  <p>The first version of this study was published on 19 December 2026 and withdrawn on 30 December. <code>ligand()</code> was meant to keep Vina's top-ranked pose and discard the other eight. It did this:</p>
+  <div class="plot" style="font:13px ui-monospace,monospace;white-space:pre;overflow-x:auto">while mol.GetNumConformers() &gt; 1:
+    mol.RemoveConformer(mol.GetConformers()[-1].GetId())</div>
+  <p style="margin-top:12px">RDKit re-indexes the conformer tuple as conformers are removed, so the loop deletes conformers 0 through 7 and leaves the <b>ninth</b> &mdash; Vina's worst mode. For 4RMH seed 1 that pose sits <b>10.6 Å</b> from the crystal rather than 0.36 Å. Every energy in the first version was computed on a pose the study never meant to select, and the results table paired those energies with the RMSD of a different pose.</p>
+  <div class="rule old"><p><b>The headline went with it.</b> The first version reported five 4RMH poses "differing from one another by 0.06 Å" that scattered by 7.8 kcal/mol, and concluded the repair was lost in the noise. Those were the ninth-ranked poses, about 7 Å apart. A 7.8 kcal/mol spread across poses that far apart is ordinary.</p></div>
+  <p>The 0.06 Å figure was unfounded in the first place. The stored results held only each pose's distance to the crystal, and two poses 0.37 and 0.32 Å from a common reference can be anywhere from 0.05 to 0.69 Å from each other. Measuring the real pairwise separation &mdash; <b>0.06 to 0.13 Å</b> for the top poses &mdash; is what exposed the selection bug.</p>
+  <p>That measurement was prompted by a question from a reader on LinkedIn, asking whether the scatter came from the minimisation or from the solvation term. Neither.</p>
+  <p><code>ligand()</code> now takes conformer 0 explicitly and asserts that the coordinates it kept are the ones Vina ranked first.</p>
+  <div class="flag">Because the environment was rebuilt between the two runs, package versions moved and the re-docked poses are not bit-identical to the originals &mdash; 4RMH's distances to the crystal are 0.36 / 0.34 / 0.41 / 0.36 / 0.37 Å here against 0.37 / 0.35 / 0.32 / 0.32 / 0.37 Å before. This is reported as a <b>new run</b>, not as corrected values of the old one.</div>
+ </div>
+</section>
 
-  <h3 style="margin-top:22px">Bu çalışma neyi göstermiyor</h3>
-  <p><b>Entropi terimi yok</b> — MM-GBSA için standart, ama buradaki ΔG bir bağlanma serbest enerjisi değil ve ölçülmüş bir değerle karşılaştırılamaz; yalnızca sıralama bilgi taşıyor. <b>Poz başına tek minimize yapı, topluluk değil</b> — düzgün MM-GBSA bir MD yörüngesi üzerinden ortalama alır; 3. bölümdeki saçılım kısmen bu kısayolun bedeli. <b>Alıcılar hâlâ rijit</b> — bu çalışma yalnızca enerji fonksiyonunu değiştiriyor, sirt-docking'in başarısızlıklarının protein konformasyonuyla ilgili olduğu bulgusuna dokunmuyor. <b>Yedi yapı, tek ligand, tek hedef.</b> <b>Örtük çözücüde açık su yok</b> — kardeş hedef HSP90'da bu muazzam fark yaratmıştı (<a href="https://github.com/officeofalper/hsp90-docking">hsp90-docking</a>, 4.6); OBC2'nin o köprü sularının yaptığını yakalayıp yakalamadığı burada sınanmadı. <b>ΔG büyüklükleri kuvvet alanları arasında karşılaştırılamaz</b> — −43 kcal/mol bu protokolün ürettiği bir sayı, bir afinite değil.</p>
+<section class="band">
+ <div class="wrap">
+  <h2>What this does not show</h2>
+  <p><b>No entropy term</b> &mdash; standard for MM-GBSA, but it means ΔG here is not a binding free energy and cannot be compared with a measured affinity; only the ranking carries information. <b>One minimised structure per pose, not an ensemble</b> &mdash; proper MM-GBSA averages over an MD trajectory; the seed-to-seed agreement above suggests the shortcut is not costing much on fixed poses, but that has not been tested. <b>The receptors are still rigid</b> &mdash; this run changes the energy function only, and says nothing about sirt-docking's finding that the failures are about protein conformation. <b>Seven structures, one ligand, one target.</b> <b>No explicit water</b> &mdash; on the sister target HSP90 this mattered enormously (<a href="https://github.com/officeofalper/hsp90-docking">hsp90-docking</a>, 4.6); whether OBC2 captures what those bridging waters do was not tested here. <b>ΔG magnitudes are not comparable across force fields</b> &mdash; &minus;59 kcal/mol is a number this protocol produces, not an affinity.</p>
  </div>
 </section>
 
 <section class="band">
  <div class="wrap"><footer>
-  Alper Öztürk &middot; Aralık 2026 &middot;
-  <a href="https://github.com/officeofalper/mmgbsa-rescoring">kod ve veri</a> &middot;
-  <a href="https://github.com/officeofalper/sirt-docking">pozların geldiği çalışma</a><br>
-  OpenMM, OpenFF 2.2.0, Amber ff14SB, halka açık PDB yapıları. Yeni bir bilimsel bulgu değil; yöntem alıştırması.
+  Alper Öztürk &middot; December 2026 &middot;
+  <a href="https://github.com/officeofalper/mmgbsa-rescoring">code and data</a> &middot;
+  <a href="https://github.com/officeofalper/sirt-docking">the study the poses come from</a><br>
+  OpenMM, OpenFF 2.2.0, Amber ff14SB, public PDB structures. Not a new scientific finding; a methods exercise.
  </footer></div>
 </section>
 
 <script src="data.js"></script>
 <script>
 const W=400,H=250,L=46,R=12,T=14,B=32;
-const tr=(x,d=2)=>Number(x).toFixed(d).replace(".",",").replace("-","\u2212");
+const f=(x,d=2)=>Number(x).toFixed(d).replace("-","\u2212");
 const sc=(v,d0,d1,p0,p1)=>p0+(v-d0)/(d1-d0)*(p1-p0);
 const col=r=>r.right?"var(--holo)":"var(--warn)";
-
-// ---- 2a: rank slopegraph, Vina -> MM-GBSA (medians) -------------------
-function ranks(vals){                      // 1 = most negative
+const set=(id,v)=>{const e=document.getElementById(id); if(e) e.textContent=v;};
+function ranks(vals){                       // 1 = most negative
  const idx=vals.map((v,i)=>[v,i]).sort((a,b)=>a[0]-b[0]);
  const out=new Array(vals.length);
  idx.forEach(([,i],k)=>out[i]=k+1);
  return out;
 }
+
+// ---- inline figures in the prose -------------------------------------
+set("gapx",f(ST.gap)); set("sprx",f(ST.spread4RMH));
+set("b5",f(ST.best5MAT)); set("w4",f(ST.worst4RMH));
+set("corx",f(ST.corridor)); set("p1x",ST.p1.toFixed(3));
+set("frz",f(ST.freezeFrozen)); set("unf",f(ST.freezeUnfrozen));
+set("rg2","+"+f(ST.rhoG)); set("pg2",ST.pG.toFixed(2)); set("rv2","+"+f(ST.rhoV));
+
+// ---- rank slopegraph --------------------------------------------------
 function slope(){
  const rv=ranks(ROWS.map(r=>r.vina)), rm=ranks(ROWS.map(r=>r.med));
  const x0=112,x1=288,y=k=>sc(k,1,7,T+10,H-B);
- let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Vina ve MM-GBSA sıralamaları">`;
- s+=`<text class="axtx" x="${x0}" y="${H-10}" text-anchor="middle">Vina skoru</text>`;
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Rank under Vina and under MM-GBSA">`;
+ s+=`<text class="axtx" x="${x0}" y="${H-10}" text-anchor="middle">Vina score</text>`;
  s+=`<text class="axtx" x="${x1}" y="${H-10}" text-anchor="middle">MM-GBSA ΔG</text>`;
  ROWS.forEach((r,i)=>{
   const big=r.pdb==="4RMH"||r.pdb==="5MAT";
@@ -275,92 +269,105 @@ function slope(){
   s+=`<text class="ptlb" x="${x0-9}" y="${y(rv[i])+3}" text-anchor="end" fill="${col(r)}">${r.pdb}</text>`;
   s+=`<text class="ptlb" x="${x1+9}" y="${y(rm[i])+3}" fill="${col(r)}">${r.pdb}</text>`;
  });
- s+="</svg>";
- document.getElementById("pSlope").innerHTML=s;
+ document.getElementById("pSlope").innerHTML=s+"</svg>";
 }
 
-// ---- 2b: scatter, median dG vs pose RMSD ------------------------------
+// ---- scatter: median dG vs pose RMSD ----------------------------------
 function scatter(){
- const xs=ROWS.map(r=>r.rmsd), ys=ROWS.map(r=>r.med);
- const x0=0,x1=12,y0=Math.min(...ys)-2,y1=Math.max(...ys)+2;
+ const ys=ROWS.map(r=>r.med);
+ const x0=0,x1=12,y0=Math.min(...ys)-3,y1=Math.max(...ys)+3;
  const X=v=>sc(v,x0,x1,L,W-R), Y=v=>sc(v,y1,y0,T,H-B);
- let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="ΔG ile poz RMSD">`;
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Median ΔG against pose RMSD">`;
  for(let t=0;t<=12;t+=3) s+=`<text class="axtx" x="${X(t)}" y="${H-B+14}" text-anchor="middle">${t}</text>`;
- for(let v=-45;v<=-30;v+=5) s+=`<text class="axtx" x="${L-6}" y="${Y(v)+3}" text-anchor="end">${tr(v,0)}</text>`;
+ for(let v=-60;v<=-30;v+=10) s+=`<text class="axtx" x="${L-6}" y="${Y(v)+3}" text-anchor="end">${f(v,0)}</text>`;
  s+=`<line x1="${X(2)}" y1="${T}" x2="${X(2)}" y2="${H-B}" stroke="var(--ink)" stroke-width="0.9" stroke-dasharray="4 3"/>`;
- s+=`<text class="axtx" x="${X(2)+4}" y="${T+10}">2 Å eşiği</text>`;
- s+=`<text class="axtx" x="${(L+W-R)/2}" y="${H-6}" text-anchor="middle">poz RMSD (Å)</text>`;
+ s+=`<text class="axtx" x="${X(2)+4}" y="${T+10}">2 Å threshold</text>`;
+ s+=`<text class="axtx" x="${(L+W-R)/2}" y="${H-6}" text-anchor="middle">pose RMSD (Å)</text>`;
  ROWS.forEach(r=>{
   s+=`<circle class="pt" cx="${X(r.rmsd)}" cy="${Y(r.med)}" r="6" fill="${col(r)}" data-p="${r.pdb}"/>`;
   s+=`<text class="ptlb" x="${X(r.rmsd)+9}" y="${Y(r.med)+3}" fill="${col(r)}">${r.pdb}</text>`;
  });
- s+="</svg>";
- document.getElementById("pScat").innerHTML=s;
- document.getElementById("subScat").textContent=`ρ = +${tr(ST.rhoG)} (p = ${tr(ST.pG,2)}) · Vina +${tr(ST.rhoV)}`;
+ document.getElementById("pScat").innerHTML=s+"</svg>";
+ set("subScat",`ρ = +${f(ST.rhoG)} (p = ${ST.pG.toFixed(2)}) · Vina +${f(ST.rhoV)}`);
  document.querySelectorAll("#pScat .pt").forEach(c=>{
   const r=ROWS.find(z=>z.pdb===c.dataset.p);
   const show=()=>document.getElementById("hov").innerHTML=
-   `<b>${r.pdb}</b> — ${r.note}. Poz ${tr(r.rmsd)} Å, Vina ${tr(r.vina)}, medyan ΔG ${tr(r.med)} kcal/mol (beş poz ${tr(r.lo)} … ${tr(r.hi)}, ss ${tr(r.sd)}).`;
+   `<b>${r.pdb}</b> — ${r.note}. Median pose ${f(r.rmsd)} Å, Vina ${f(r.vina)}, median ΔG ${f(r.med)} kcal/mol (five values ${f(r.lo)} … ${f(r.hi)}, sd ${f(r.sd)}).`;
   c.addEventListener("mouseenter",show); c.addEventListener("click",show);
  });
 }
 
-// ---- 3: strip plot, five poses per receptor ---------------------------
-let seed=0;   // 0 = median
+// ---- pose spread vs energy spread -------------------------------------
+function spread(){
+ const xs=ROWS.map(r=>r.poseSpan), ys=ROWS.map(r=>r.span);
+ const X=v=>sc(v,0,Math.max(...xs)*1.1,L,W-R), Y=v=>sc(v,Math.max(...ys)*1.12,0,T,H-B);
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Spread in energy against spread in pose">`;
+ for(let t=0;t<=8;t+=2) s+=`<text class="axtx" x="${X(t)}" y="${H-B+14}" text-anchor="middle">${t}</text>`;
+ for(let v=0;v<=14;v+=4) s+=`<text class="axtx" x="${L-6}" y="${Y(v)+3}" text-anchor="end">${v}</text>`;
+ s+=`<text class="axtx" x="${(L+W-R)/2}" y="${H-6}" text-anchor="middle">spread of the five poses (Å)</text>`;
+ ROWS.forEach(r=>{
+  s+=`<circle cx="${X(r.poseSpan)}" cy="${Y(r.span)}" r="6" fill="${col(r)}"/>`;
+  s+=`<text class="ptlb" x="${X(r.poseSpan)+9}" y="${Y(r.span)+3}" fill="${col(r)}">${r.pdb}</text>`;
+ });
+ document.getElementById("pSpread").innerHTML=s+"</svg>";
+ set("subSpread",`spread of the five ΔG (kcal/mol) · ρ = +${f(ST.rhoSpread)} (p = ${ST.pSpread.toFixed(2)})`);
+}
+
+// ---- strip plot with the seed control ---------------------------------
+let seed=0;
 function strip(){
- const all=ROWS.flatMap(r=>r.dg), y0=Math.min(...all)-1.5, y1=Math.max(...all)+1.5;
+ const all=ROWS.flatMap(r=>r.dg), y0=Math.min(...all)-2, y1=Math.max(...all)+2;
  const WS=560,HS=250,LS=46;
  const X=i=>sc(i,0,ROWS.length-1,LS+24,WS-24), Y=v=>sc(v,y1,y0,T,HS-B);
  const a=ROWS.find(r=>r.pdb==="4RMH"), b=ROWS.find(r=>r.pdb==="5MAT");
- let s=`<svg viewBox="0 0 ${WS} ${HS}" role="img" aria-label="Alıcı başına beş poz">`;
- s+=`<rect x="${LS}" y="${Y(a.hi)}" width="${WS-24-LS}" height="${Math.abs(Y(b.lo)-Y(a.hi))}" fill="var(--muted)" opacity="0.14"/>`;
- for(let v=-50;v<=-25;v+=5) s+=`<text class="axtx" x="${LS-6}" y="${Y(v)+3}" text-anchor="end">${tr(v,0)}</text>`;
+ let s=`<svg viewBox="0 0 ${WS} ${HS}" role="img" aria-label="The five energies per receptor">`;
+ // the two reference levels, not a shaded band: 4RMG lies between them
+ [[a.hi,"4RMH worst"],[b.lo,"5MAT best"]].forEach(([v])=>{
+  s+=`<line x1="${LS}" y1="${Y(v)}" x2="${WS-20}" y2="${Y(v)}" stroke="var(--muted)" stroke-width="0.9" stroke-dasharray="4 3"/>`;});
+ for(let v=-60;v<=-25;v+=5) s+=`<text class="axtx" x="${LS-6}" y="${Y(v)+3}" text-anchor="end">${f(v,0)}</text>`;
  s+=`<text class="axtx" x="14" y="${HS/2}" transform="rotate(-90 14 ${HS/2})" text-anchor="middle">ΔG (kcal/mol)</text>`;
  ROWS.forEach((r,i)=>{
   r.dg.forEach((v,k)=>{
    const on=seed===0||seed===k+1;
-   s+=`<circle cx="${X(i)}" cy="${Y(v)}" r="${on?5:3}" fill="${col(r)}" opacity="${on?0.9:0.2}"/>`;
-  });
+   s+=`<circle cx="${X(i)}" cy="${Y(v)}" r="${on?5:3}" fill="${col(r)}" opacity="${on?0.9:0.18}"/>`;});
   if(seed===0) s+=`<line x1="${X(i)-13}" y1="${Y(r.med)}" x2="${X(i)+13}" y2="${Y(r.med)}" stroke="${col(r)}" stroke-width="2.4"/>`;
   s+=`<text class="ptlb" x="${X(i)}" y="${HS-12}" text-anchor="middle" fill="${col(r)}">${r.pdb}</text>`;
  });
- s+="</svg>";
- document.getElementById("pStrip").innerHTML=s;
-
+ document.getElementById("pStrip").innerHTML=s+"</svg>";
  const g4=seed===0?a.med:a.dg[seed-1], g5=seed===0?b.med:b.dg[seed-1];
  const vals=ROWS.map(r=>seed===0?r.med:r.dg[seed-1]);
- const rk=ranks(vals)[ROWS.indexOf(a)];
- document.getElementById("s4").textContent=tr(g4);
- document.getElementById("s5").textContent=tr(g5);
- const lead=g4<g5;
- const sv=document.getElementById("sv");
- sv.textContent=lead?"evet":"hayır";
- sv.className=lead?"ok":"bad";
- document.getElementById("sr").textContent=rk+" / 7";
+ set("s4",f(g4)); set("s5",f(g5));
+ const lead=g4<g5, sv=document.getElementById("sv");
+ sv.textContent=lead?"yes":"no"; sv.className=lead?"ok":"bad";
+ set("sr",ranks(vals)[ROWS.indexOf(a)]+" / 7");
 }
 function seedBtns(){
  const host=document.getElementById("seedbtn");
  const mk=(lab,v)=>{const b=document.createElement("button");b.className="seg";b.textContent=lab;
-  b.setAttribute("aria-pressed",seed===v);b.onclick=()=>{seed=v;
-   [...host.children].forEach(c=>c.setAttribute("aria-pressed",false));
+  b.setAttribute("aria-pressed",seed===v);
+  b.onclick=()=>{seed=v;[...host.children].forEach(c=>c.setAttribute("aria-pressed",false));
    b.setAttribute("aria-pressed",true);strip();};
   host.appendChild(b);};
- mk("medyan",0); SEEDS.forEach(s=>mk("tohum "+s,s));
+ mk("median",0); SEEDS.forEach(s=>mk("seed "+s,s));
 }
 
-// ---- table ------------------------------------------------------------
-function table(){
- let s="<tr><th>alıcı</th><th>durum</th><th>poz RMSD</th><th>Vina</th><th>medyan ΔG</th><th>beş poz</th><th>ss</th></tr>";
+// ---- tables -----------------------------------------------------------
+function tables(){
+ let s="<tr><th>receptor</th><th>what it is</th><th>pose RMSD</th><th>Vina</th><th>median ΔG</th><th>five ΔG</th><th>sd</th></tr>";
  ROWS.forEach(r=>{
   const hl=(r.pdb==="4RMH"||r.pdb==="5MAT")?' class="hl"':"";
-  s+=`<tr${hl}><td><b>${r.pdb}</b></td><td>${r.kind}</td><td class="n">${tr(r.rmsd)} Å</td>`+
-     `<td class="n">${tr(r.vina)}</td><td class="n"><b>${tr(r.med)}</b></td>`+
-     `<td class="n">${tr(r.lo)} … ${tr(r.hi)}</td><td class="n">${tr(r.sd)}</td></tr>`;
- });
+  s+=`<tr${hl}><td><b>${r.pdb}</b></td><td>${r.kind}</td><td class="n">${f(r.rmsd)} Å</td>`+
+     `<td class="n">${f(r.vina)}</td><td class="n"><b>${f(r.med)}</b></td>`+
+     `<td class="n">${f(r.lo)} … ${f(r.hi)}</td><td class="n">${f(r.sd)}</td></tr>`;});
  document.getElementById("tbl").innerHTML=s;
+
+ const by=[...ROWS].sort((a,b)=>a.poseSpan-b.poseSpan);
+ let t="<tr><th>receptor</th><th>pose spread</th><th>ΔG sd</th></tr>";
+ by.forEach(r=>{t+=`<tr><td><b>${r.pdb}</b></td><td class="n">${f(r.poseSpan)} Å</td><td class="n">${f(r.sd)}</td></tr>`;});
+ document.getElementById("tbl2").innerHTML=t;
 }
 
-slope(); scatter(); seedBtns(); strip(); table();
+slope(); scatter(); spread(); seedBtns(); strip(); tables();
 </script>
 </body>
 </html>
